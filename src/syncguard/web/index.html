@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SyncGuard — Operator Console</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3Cpath d='M16 6L24 9.5V15.5C24 20.6 20.6 24.9 16 26.5C11.4 24.9 8 20.6 8 15.5V9.5L16 6Z' fill='none' stroke='%23FFFFFF' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M12.5 16L15 18.5L20 13.5' fill='none' stroke='%23FFFFFF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <a href="#overview" class="brand-link">
+          <svg class="brand-logo" width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#2563EB" />
+            <path d="M16 6L24 9.5V15.5C24 20.6 20.6 24.9 16 26.5C11.4 24.9 8 20.6 8 15.5V9.5L16 6Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" />
+            <path d="M12.5 16L15 18.5L20 13.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">SyncGuard</span>
+            <span class="brand-sub">Sync Engine Console</span>
+          </div>
+        </a>
+        <button type="button" id="sidebar-close-btn" class="icon-btn mobile-only" aria-label="Close navigation">&times;</button>
+      </div>
+
+      <div class="console-notice" role="note">
+        <span class="notice-dot" aria-hidden="true"></span>
+        <span>Local Dev / Demo Console (No Auth)</span>
+      </div>
+
+      <nav class="nav-list" aria-label="Dashboard sections">
+        <a href="#overview" class="nav-item" data-route="overview">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>Overview</span>
+        </a>
+        <a href="#clients" class="nav-item" data-route="clients">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="6.5" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M4 16.5C4.6 13.7 7 12 10 12C13 12 15.4 13.7 16 16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Clients</span>
+        </a>
+        <a href="#records" class="nav-item" data-route="records">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3.5" y="3" width="13" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 7.5H13.5M6.5 10.5H13.5M6.5 13.5H10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Records</span>
+        </a>
+        <a href="#sync" class="nav-item" data-route="sync">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 8A6 6 0 0 1 15 5.8M15.5 12A6 6 0 0 1 5 14.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M13 6H15.5V3.5M7 14H4.5V16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Sync Console</span>
+        </a>
+        <a href="#conflicts" class="nav-item" data-route="conflicts">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.2L17 16H3L10 3.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 8V11.5M10 13.8V14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Conflicts</span>
+          <span id="nav-open-conflicts-badge" class="nav-badge" hidden>0</span>
+        </a>
+        <a href="#audit" class="nav-item" data-route="audit">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 5H15.5M4.5 10H15.5M4.5 15H11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Audit Log</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-links">
+          <a href="/docs" target="_blank" rel="noopener" class="footer-link">Swagger API Docs &nearr;</a>
+          <a href="/redoc" target="_blank" rel="noopener" class="footer-link">ReDoc Reference &nearr;</a>
+        </div>
+        <div id="sidebar-health-box" class="sidebar-health" aria-live="polite">
+          <span class="health-dot loading"></span>
+          <div class="health-meta">
+            <span class="health-title">Checking /health...</span>
+            <span class="health-sub">SQLite WAL status</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Open navigation">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+          <div>
+            <h1 id="page-title" class="page-title">Overview</h1>
+            <p id="page-subtitle" class="page-subtitle">Real-time operational snapshot from the SyncGuard SQLite engine</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span id="api-status-pill" class="status-pill status-neutral" title="Live status from GET /health">
+            <span class="pill-dot"></span>
+            <span id="api-status-label">Connecting...</span>
+          </span>
+          <a href="/docs" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">OpenAPI</a>
+          <button type="button" id="global-refresh-btn" class="btn btn-secondary btn-sm">Refresh</button>
+        </div>
+      </header>
+
+      <main id="app-content" class="content-area" tabindex="-1">
+        <div class="loading-box">Loading SyncGuard console...</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Modal Dialog -->
+  <div id="modal-root" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title"></h2>
+        <button type="button" id="modal-close-btn" class="icon-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-root" class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

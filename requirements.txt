@@ -1,0 +1,12 @@
+# Pinned dependencies for SyncGuard (Python 3.11)
+# Core runtime
+fastapi==0.153.0
+pydantic==2.14.1
+SQLAlchemy==2.0.23
+uvicorn==0.54.0
+python-dotenv==1.0.0
+
+# Testing & code quality
+httpx==0.28.1
+pytest==9.1.1
+ruff==0.17.1
